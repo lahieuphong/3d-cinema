@@ -383,6 +383,33 @@ html[data-route='landing'] {
   animation: portal-fade 0.6s var(--ease-out) both;
 }
 
+/* TP3D's "Quay về" (tp3d.vn's tp3d-back.js, loaded by index.html and cinema.html, shown to a visitor
+   who came from tp3d.vn): in the middle of the header's row, between the brand and the way in (the
+   room: between the brand and Cài đặt). On a phone, under the brand; in the room, under the top edge
+   where the room's own overlays stand (--chrome-top). */
+tp3d-back {
+  top: calc(max(16px, env(safe-area-inset-top)) + 22px);
+  left: 50%;
+  translate: -50% -50%;
+}
+
+html:is([data-route='cinema'], [data-route='inspector']) tp3d-back {
+  top: calc(12px + env(safe-area-inset-top, 0px) + (var(--tap) + 8px) / 2);
+}
+
+@media (max-width: 719px) {
+  tp3d-back {
+    top: calc(max(16px, env(safe-area-inset-top)) + 52px);
+    left: max(clamp(20px, 5vw, 72px), env(safe-area-inset-left));
+    translate: none;
+  }
+
+  html:is([data-route='cinema'], [data-route='inspector']) tp3d-back {
+    top: var(--chrome-top);
+    left: calc(var(--edge) + env(safe-area-inset-left, 0px));
+  }
+}
+
 .site-header .wordmark .brand-mark {
   width: 28px;
   height: 28px;
