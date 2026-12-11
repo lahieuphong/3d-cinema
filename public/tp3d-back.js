@@ -18,8 +18,9 @@
  * 2026-12-11; until then only to one who came from tp3d.vn). A press takes
  * a visitor who came from tp3d.vn (the referrer, then remembered for the
  * tab) back through the tab's history to that page: the browser gives it
- * back as it was left (the back/forward cache), so the hall stands at the
- * door the visitor went through. Anyone else (the site's own address, a
+ * back as it was left (the back/forward cache), or the page itself finds
+ * the visitor's place again (components/home/intro/home-place.ts), so the
+ * hall stands at the door the visitor went through. Anyone else (the site's own address, a
  * new tab, a way back broken by other sites) follows the link to tp3d.vn
  * itself. Only a page inside a frame goes without: the frame's page has its
  * own way back.
@@ -40,9 +41,10 @@
   const FROM = /^https:\/\/(?:www\.)?tp3d\.vn(?:[/?#]|$)/;
   const KEY = 'tp3d-back';
   const TAG = 'tp3d-back';
-  // How long a step back through history may take to leave the page before
-  // the link is followed instead.
-  const GIVE_UP = 1500;
+  // How long (ms) a step back through history may take to begin before the
+  // link is followed instead. Once begun it is never cut short: a phone on
+  // a slow line takes longer than this to open the page it goes back to.
+  const GIVE_UP = 4000;
 
   // The page's own tag, the options on it; the site's copy runs from another.
   const script = document.querySelector('script[src*="tp3d-back.js"]');
@@ -268,6 +270,11 @@ img {
   });
 
   let leaving = 0;
+  // The browser has set out for the page before the site's.
+  let begun = false;
+  const setOut = () => {
+    begun = true;
+  };
   link.addEventListener('click', (event) => {
     // A new tab or window is the browser's.
     if (
@@ -287,9 +294,19 @@ img {
       return;
     }
     // The page the visitor left on tp3d.vn, as they left it. If the tab does
-    // not leave this page in time, the link is followed instead.
-    leaving = window.setTimeout(() => window.location.assign(HOME), GIVE_UP);
+    // not set out for it in time, the link is followed instead.
+    begun = false;
+    leaving = window.setTimeout(() => {
+      leaving = 0;
+      if (!begun) window.location.assign(HOME);
+    }, GIVE_UP);
+    window.addEventListener('beforeunload', setOut, { once: true });
     window.history.go(-steps);
+  });
+  // A browser that cannot count the site's own steps (no Navigation API)
+  // may have taken one of those: on, until it is out of the site.
+  window.addEventListener('popstate', () => {
+    if (leaving && !begun) window.history.go(-1);
   });
   // Left (or kept for coming back forward): no fallback then.
   window.addEventListener('pagehide', () => {
