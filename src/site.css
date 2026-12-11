@@ -384,9 +384,11 @@ html[data-route='landing'] {
 }
 
 /* TP3D's "Quay về" (tp3d.vn's tp3d-back.js, loaded by index.html and cinema.html, shown to a visitor
-   who came from tp3d.vn): in the middle of the header's row, between the brand and the way in (the
-   room: between the brand and Cài đặt). On a phone, under the brand; in the room, under the top edge
-   where the room's own overlays stand (--chrome-top). */
+   who came from tp3d.vn): in the middle, as on every Tân Phong site (owner request, 2026-12-11). In
+   the header's row, between the brand and the way in (the room: between the brand and Cài đặt); on a
+   phone's landing page, under that row. The immersive room has no header: the button takes its row,
+   and the room's overlays and control panel start below it, as they do under the header. The seat
+   inspector's header fills a phone's width: the whole page starts below the button. */
 tp3d-back {
   top: calc(max(16px, env(safe-area-inset-top)) + 22px);
   left: 50%;
@@ -397,16 +399,29 @@ html:is([data-route='cinema'], [data-route='inspector']) tp3d-back {
   top: calc(12px + env(safe-area-inset-top, 0px) + (var(--tap) + 8px) / 2);
 }
 
+body:has(tp3d-back) .cinema-app[data-layout='immersive'] {
+  --chrome-top: inherit;
+}
+
+body:has(tp3d-back) .cinema-app[data-layout='immersive'] .cinema-hub__safe {
+  top: calc(var(--chrome-top) - 12px);
+}
+
+/* Upright, the full-screen seat map's title and way out span its top: the map starts below too. */
+@media (orientation: portrait) {
+  body:has(tp3d-back) .cinema-app[data-layout][data-panel='expanded'] .cinema-main {
+    padding-top: var(--chrome-top);
+  }
+}
+
 @media (max-width: 719px) {
-  tp3d-back {
+  html:not([data-route='cinema'], [data-route='inspector']) tp3d-back {
     top: calc(max(16px, env(safe-area-inset-top)) + 52px);
-    left: max(clamp(20px, 5vw, 72px), env(safe-area-inset-left));
-    translate: none;
+    translate: -50% 0;
   }
 
-  html:is([data-route='cinema'], [data-route='inspector']) tp3d-back {
-    top: var(--chrome-top);
-    left: calc(var(--edge) + env(safe-area-inset-left, 0px));
+  body:has(tp3d-back) .cinema-app--inspector {
+    padding-top: calc(var(--chrome-top) - 12px);
   }
 }
 

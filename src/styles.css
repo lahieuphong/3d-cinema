@@ -2543,12 +2543,6 @@ html[data-display='standalone'] .cinema-app {
   height: 18px;
 }
 
-.cinema-app[data-layout='immersive'] .cinema-return,
-.cinema-app[data-layout='immersive'] .cinema-tourbar {
-  top: calc(12px + env(safe-area-inset-top, 0px));
-  left: calc(12px + env(safe-area-inset-left, 0px));
-}
-
 /* On a phone the card spans the top, like a live notice. */
 .cinema-app[data-layout='immersive'] .cinema-tourbar {
   width: calc(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
