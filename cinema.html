@@ -13,8 +13,9 @@
       .boot a { color: #d9c08c; }
       .boot button { min-height: 44px; padding: 8px 16px; border: 1px solid #2a2d34; border-radius: 8px; background: #17191e; color: #e9eaee; font: inherit; cursor: pointer; }
     </style>
-    <!-- "Quay về": back to tp3d.vn, for a visitor who came from there (the file is tp3d.vn's). -->
-    <script src="https://www.tp3d.vn/embed/tp3d-back.js" defer></script>
+    <!-- "Quay về": the way back to tp3d.vn, always shown. The file is tp3d.vn's; when that one cannot be had,
+         this site's own copy of it (public/tp3d-back.js) stands in. -->
+    <script src="https://www.tp3d.vn/embed/tp3d-back.js" async onerror="document.head.append(Object.assign(document.createElement('script'), { src: '/tp3d-back.js' }))"></script>
   </head>
   <body>
     <script>
